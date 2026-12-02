@@ -21,6 +21,7 @@ Prefix Length:
 <p>Subnet Mask: <span id="mask"></span></p>
 
 <script>
+
 function calcola() {
 
     let ip = document.getElementById("ip").value;
@@ -33,23 +34,49 @@ function calcola() {
         return;
     }
 
-    let bin = ottetti.map(n =>
-        Number(n).toString(2).padStart(8, "0")
-    ).join(".");
-
-    let mask = [];
+    // Conversione IP in binario
+    let bin = "";
 
     for (let i = 0; i < 4; i++) {
-        let bit = Math.max(0, Math.min(8, pl - i * 8));
 
-        mask.push(bit == 0 ? 0 : 256 - 2 ** (8 - bit));
+        bin = bin + Number(ottetti[i]).toString(2).padStart(8, "0");
+
+        if (i < 3) {
+            bin = bin + ".";
+        }
+    }
+
+    // Calcolo Subnet Mask
+    let mask = "";
+    let bit = pl;
+
+    for (let i = 0; i < 4; i++) {
+
+        let valore = 0;
+
+        if (bit >= 8) {
+            valore = 255;
+            bit = bit - 8;
+        }
+        else if (bit > 0) {
+            valore = 256 - Math.pow(2, 8 - bit);
+            bit = 0;
+        }
+
+        mask = mask + valore;
+
+        if (i < 3) {
+            mask = mask + ".";
+        }
     }
 
     document.getElementById("bin").innerText = bin;
-    document.getElementById("mask").innerText = mask.join(".");
+    document.getElementById("mask").innerText = mask;
 
 }
+
 </script>
 
 </body>
 </html>
+

@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inserimento dati</title>
+</head>
+<body>
+
+    <h1>Inserimento anagrafica</h1>
+
+    <p>Inserisci i dati, uno per riga:</p>
+
+    <textarea id="dati" rows="10" cols="30"></textarea>
+
+    <br><br>
+
+    <button onclick="invia()">Invia</button>
+
+    <script>
+        function invia() {
+
+            let testo = document.getElementById("dati").value;
+
+            let vettore = testo.split("\n");
+
+            sessionStorage.setItem("dati", JSON.stringify(vettore));
+
+            window.location.href = "risultato.html";
+        }
+    </script>
+
+</body>
+</html>
